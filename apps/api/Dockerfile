@@ -29,6 +29,8 @@ RUN rm -rf \
       packages/*/node_modules/.bun/@esbuild+* \
       packages/*/node_modules/@esbuild
 RUN mkdir -p /app/media && chown bun:bun /app/media
+# The base tag ships stale Alpine packages; upgrade them so the scan sees the fixed point releases.
+RUN apk upgrade --no-cache
 USER bun
 EXPOSE 3001/tcp
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
