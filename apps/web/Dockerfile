@@ -27,6 +27,8 @@ RUN rm -rf \
       apps/*/node_modules/@esbuild \
       packages/*/node_modules/.bun/@esbuild+* \
       packages/*/node_modules/@esbuild
+# The base tag ships stale Alpine packages; upgrade them so the scan sees the fixed point releases.
+RUN apk upgrade --no-cache
 USER bun
 EXPOSE 3000/tcp
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
